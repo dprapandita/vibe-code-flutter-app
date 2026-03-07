@@ -6,7 +6,6 @@ import 'package:journal_app/features/home/presentation/home_screen.dart';
 import 'package:window_manager/window_manager.dart';
 import 'core/theme/app_theme.dart';
 import 'core/database/database_service.dart';
-import 'features/spiritual/data/spiritual_seeder.dart';
 import 'core/services/notification_service.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 import 'dart:ui';
@@ -41,10 +40,6 @@ void main() async {
 
     await NotificationService().init();
     debugPrint('✅ Notification service initialized');
-
-    // Seed initial data
-    final seeder = SpiritualSeeder(databaseService.db);
-    await seeder.seedInitialData();
 
     // Set up crashlytics / error handling
     FlutterError.onError = (details) {

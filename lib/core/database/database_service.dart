@@ -3,7 +3,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'note_model.dart';
 import 'diary_model.dart';
-import 'spiritual_reading_model.dart';
 import 'user_category_model.dart';
 
 class DatabaseService {
@@ -16,7 +15,6 @@ class DatabaseService {
     final isar = await Isar.open([
       NoteSchema,
       DiarySchema,
-      SpiritualReadingSchema,
       UserCategorySchema,
     ], directory: dir.path);
     return DatabaseService(isar);

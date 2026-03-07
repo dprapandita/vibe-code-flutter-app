@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../diary/presentation/diary_screen.dart';
-import '../../spiritual/presentation/spiritual_screen.dart';
 import '../../notes/presentation/notes_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,7 +14,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Widget> _screens = const [
     DiaryScreen(),
-    SpiritualScreen(),
     NotesScreen(),
   ];
 
@@ -35,11 +33,6 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.book_outlined),
             activeIcon: Icon(Icons.book),
             label: 'Diary',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.self_improvement_outlined),
-            activeIcon: Icon(Icons.self_improvement),
-            label: 'Spirit',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.note_alt_outlined),

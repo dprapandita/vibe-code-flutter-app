@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:fleather/fleather.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../core/services/export_import_service.dart';
@@ -175,9 +177,7 @@ class NotesScreen extends ConsumerWidget {
                               ),
                               const SizedBox(height: 10),
                               Text(
-                                note.content?.isNotEmpty == true
-                                    ? note.content!
-                                    : 'No content',
+                                _getPlainText(note.content),
                                 style: theme.textTheme.bodySmall,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
@@ -261,5 +261,17 @@ class NotesScreen extends ConsumerWidget {
         child: const Icon(Icons.add),
       ),
     );
+  }
+}
+
+String _getPlainText(String? content) {
+  if (content == null || content.trim().isEmpty) return 'No content';
+  try {
+    final List<dynamic> jsonDelta = jsonDecode(content);
+    final document = ParchmentDocument.fromJson(jsonDelta);
+    final text = document.toPlainText().trim();
+    return text.isEmpty ? 'No content' : text;
+  } catch (e) {
+    return content.trim().isEmpty ? 'No content' : content;
   }
 }
